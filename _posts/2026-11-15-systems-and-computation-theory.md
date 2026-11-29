@@ -162,7 +162,7 @@ int f() {
 }
 ```
 
-`g()` will never be called with parameter `1` if you are running `f()` with one thread or multiple processes that doesn't share the memory space, but `g()` may be called with `0` if two threads with shared memory are running `f()`.
+`g()` will never be called with `lock=1` if you are running `f()` with one thread or multiple processes that don't share the memory space, but `g()` may be called with `lock=1` if two threads with shared memory are running `f()`.
 
 The following is a part of the possible states where two TMs are running the function and `g()` is called with `lock=1`. `pc1` and `pc2` refers to the line number the TM is executing, where `volatile int lock = 1;` is the first line:
 ```mermaid
@@ -180,7 +180,7 @@ flowchart TB
     l9 --> l10["lock=1,pc1=6,pc2=5"]
 ```
 
-The OSes in the real world only execute one possible route in the entire tree in one run, making it hard to debug multi-threaded program with shared state. The possible solutions are:
+The OSes in the real world only execute one possible route in the entire tree in one run, making it hard to debug multithreaded program with shared state. The possible solutions are:
 - Write simple programs and use a model checker (which is a program that convert the NTM to TM by enumerating all possible states) to find bugs
 - Prune the possible states using mechanisms provided by the hardware (e.g. atomic variables or mutexes)
 
