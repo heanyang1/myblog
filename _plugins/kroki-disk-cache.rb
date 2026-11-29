@@ -11,7 +11,12 @@
 require "fileutils"
 
 module KrokiDiskCache
-  PATH = File.join(".jekyll-cache", "kroki-cache.marshal")
+  # Bump the version when the rendered SVG format changes (e.g. a
+  # different serialisation in kroki-compact-svg.rb): the cache key is
+  # only the SHA1 of the diagram source, so stale entries would
+  # otherwise be restored and the change would not take effect.
+  CACHE_VERSION = 2
+  PATH = File.join(".jekyll-cache", "kroki-cache-v#{CACHE_VERSION}.marshal")
 
   module_function
 

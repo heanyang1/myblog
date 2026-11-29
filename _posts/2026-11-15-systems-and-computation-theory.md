@@ -14,7 +14,7 @@ In this post, I'm going to provide some insights about how computer systems work
 
 Let's start with the definitions.
 
-**Definition.**\label{def:turing-machine} A (deterministic) *Turing machine* contains:
+**Definition.**\label{def:turing-machine} A (deterministic) *Turing machine* (TM) contains:
 - A set of *states* \(Q\),
 - A set of characters \(\Gamma\) that serves as *tape alphabet*,
 - A function \(\delta:Q\times\Gamma\to Q\times\Gamma\times\{L,R\}\) called *transition function*, and
@@ -38,9 +38,11 @@ The definition of Turing machine is tedious and messy, but when compared to othe
 - The tape \(\Gamma^*\) is represented by the memory.
 - \(\delta\) is simplified to a set of instructions.
 - The tape position in the configuration can be seen as the program counter or other registers that can be used to index memory.
-- Users may want to connect their computer to *peripheral devices* like a disk driver or monitor. There are two popular ways to do so:
+- Users may want to connect their computer to *peripheral devices* like a disk drive or monitor. There are two popular ways to do so:
   - Port-mapped I/O: extending the state \(Q\) by adding device states. These states can be accessed by instructions like `in` and `out` in x86.
   - Memory-mapped I/O: mark an area of the tape as the interface to the device. The Turing machine interacts to the device by reading/writing the tape.
+
+  There are some limitation about this abstraction: you have to make sure that no one else is changing the state of the device, otherwise our device won't run like a TM. A monitor can be modelled in this way but a keyboard can't. I'll discuss about it further in the appendix.
 
 There are some subtle differences like the memory can be random-accessed with multiple heads and the instructions also lives in the memory. You can still prove that machines with these properties are still equivalent to some Turing machines. [^infinite]
 
@@ -60,7 +62,7 @@ Take [Unix](https://en.wikipedia.org/wiki/Unix) for an example. A Unix system ca
 So the Unix user space is a nondeterministic Turing machine:
 - A process is a tuple in the configuration,
 - Most of the time \(\delta\) returns a singleton set, and when the configuration corresponds to `fork()`, \(\delta\) returns a set with two tuples that are identical except the return value of `fork()`.
-- Unix have some mechanism for process to communicate with each other like *pipes*. We choose to ignore the fact for simplicity and assumes that processes are running in complete isolation.
+- Unix have some mechanism for process to communicate with each other like *pipes*. We choose to ignore the fact for simplicity and assumes that processes are running in complete isolation. See the appendix if you think this is over-simplification.
 - There is a process called the *shell* that are designed to loop forever and run your programs instead of returning \(q_{accept}\) or \(q_{reject}\).
 
 A Unix system can be running on a single-core CPU, which is a deterministic Turing machine. How can the Unix developers build a more capable model based on a less capable once? Because they are the same from computation theorists' point of view.
@@ -128,4 +130,57 @@ Computer system is hard even when the principle is simple, because "the principl
 Here are some projects I have finished and would like to recommend if you are interested in OSes:
 - [NJU ICS programming assignments](https://nju-projectn.github.io/ics-pa-gitbook/): write an emulator for the ISA of your choice, write a small OS that runs on your emulator, and port some games to your OS. Today's post borrowed some ideas from the instruction materials.
 - [MIT 6.1810 Operating System Engineering](https://pdos.csail.mit.edu/6.1810/2026/): learn the source code and hack [xv6](https://github.com/mit-pdos/xv6-riscv), a small OS kernel inspired by Unix V6 and runs on RISC-V.
+
+## Appendix: Interacting with the World
+
+> The reason I put this topic here is that it breaks the beautiful NTM \(\to\) TM abstraction in the main story line.
+
+The difficulties in I/O modeling and sharing information among processes is that a TM is a pure function on its configuration, so it can't interact with the outside world or another TM:
+\[f(C_{in})=C_{out}\ \text{if}\ C_{in}\ \text{yields}\ C_{out}.\]
+
+One possible solution is to encode the state you care about and incorporate it into the state of the TM, so the equation above still holds even when the world is changing simultaneously. The following are two examples.
+
+In our examples, we assume that the head of TM can be the same as the previous configuration, so the \(\delta\) becomes \(\delta:Q\times\Gamma\to Q\times\Gamma\times\{L,R,N\}\) where \(N\) means the head is not moving. It's easy to prove that the TM defined by this \(\delta\) is equivalent to some TM defined as \ref{def:turing-machine}, but things will be easier to explain using \(N\).
+
+### Mutable Devices
+
+To design a TM that receives input from a keyboard, you'll need to include states that means "the key 'A' is pressed while the TM is at state \(q_1\)", "the key 'A' and 'B' are pressed while the TM is at state \(q_2\)", etc. Let \(K\) be the set of keys in the keyboard and \(Q\) be the state of the CPU, then the state of the entire system is actually \(Q\times\mathcal{P}(K)\). The system also has to be a nondeterministic one because you'll never know which key will be pressed next:
+\[\delta((q,\{\}),\Gamma)=\{((q,L),\Gamma,N)|L\subseteq K\}.\]
+
+This NTM makes no sense when being converted to a TM. Programmers often use mechanisms like [event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) to avoid thinking about this nondeterminism. An event-driven program is usually a loop that polls the state of the devices and executes some callback functions (which are deterministic TM) when an event happens (e.g. a key is pressed).
+
+### Concurrency
+
+When two TMs need to share something, you'll have to merge them into one TM to keep track of their states, and nondeterminism is introduced by switching between the two TM. Take this piece of C code as an example:
+```c
+int f() {
+    volatile int lock = 1; // Assume that it's in the memory
+    while (lock != 1) {}
+    lock = 0;
+    g(lock);
+    lock = 1;
+}
+```
+
+`g()` will never be called with parameter `1` if you are running `f()` with one thread or multiple processes that doesn't share the memory space, but `g()` may be called with `0` if two threads with shared memory are running `f()`.
+
+The following is a part of the possible states where two TMs are running the function and `g()` is called with `lock=1`. `pc1` and `pc2` refers to the line number the TM is executing, where `volatile int lock = 1;` is the first line:
+```mermaid
+flowchart TB
+    l1["lock=undefined,pc1=1,pc2=1"] --> l2["lock=1,pc1=2,pc2=1"]
+    l1 --> l2alt["lock=1,pc1=1,pc2=2"] --> l2alt2["..."]
+    l2 --> l3["lock=1,pc1=2,pc2=2"]
+    l2 --> l3alt["lock=1,pc1=3,pc2=1"] --> l3alt2["..."]
+    l3 --> l4["lock=1,pc1=3,pc2=2"]
+    l4 --> l5["lock=1,pc1=3,pc2=3"]
+    l5 --> l6["lock=0,pc1=4,pc2=3"]
+    l6 --> l7["lock=0,pc1=4,pc2=4"]
+    l7 --> l8["lock=0,pc1=5,pc2=4"]
+    l8 --> l9["lock=1,pc1=6,pc2=4"]
+    l9 --> l10["lock=1,pc1=6,pc2=5"]
+```
+
+The OSes in the real world only execute one possible route in the entire tree in one run, making it hard to debug multi-threaded program with shared state. The possible solutions are:
+- Write simple programs and use a model checker (which is a program that convert the NTM to TM by enumerating all possible states) to find bugs
+- Prune the possible states using mechanisms provided by the hardware (e.g. atomic variables or mutexes)
 

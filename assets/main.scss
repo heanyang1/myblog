@@ -2,3 +2,12 @@
 ---
 
 @import "minima";
+
+// Mermaid (via jekyll-kroki) renders node labels as HTML inside a
+// <foreignObject> whose size was measured with the fonts available on the
+// machine that rendered the diagram.  When the reader's font is slightly
+// wider the label overflows the element, which clips by default, so the end
+// of the text disappears.  Let it overflow into the node's padding instead.
+svg foreignObject {
+  overflow: visible;
+}
