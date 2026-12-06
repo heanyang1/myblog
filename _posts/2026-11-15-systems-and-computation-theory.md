@@ -181,6 +181,6 @@ flowchart TB
 ```
 
 The OSes in the real world only execute one possible route in the entire tree in one run, making it hard to debug multithreaded program with shared state. The possible solutions are:
-- Write simple programs and use a model checker (which is a program that convert the NTM to TM by enumerating all possible states) to find bugs
-- Prune the possible states using mechanisms provided by the hardware (e.g. atomic variables or mutexes)
+- Write simple programs and use a [model checker](https://en.wikipedia.org/wiki/Model_checking) to search the tree of NTM states for bugs.
+- Prune the possible states using mechanisms provided by the hardware (e.g. atomic variables or mutexes).
 
