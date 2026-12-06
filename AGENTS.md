@@ -13,11 +13,11 @@ Personal blog built with Jekyll 4.4 (minima theme, Ruby/Bundler), deployed to Gi
 ## Architecture
 
 - `_posts/` — content. Files named `YYYY-MM-DD-slug.md` with front matter (`layout: post`, `title`, optional `series`).
-- `_plugins/` — custom Ruby plugins: `numbering.rb` (auto-numbering of theorems/equations, plus hyperlinks from every `\ref`/`\eqref` to its label), `series.rb` (series navigation links), `jektex-cache-fix.rb`, `jektex-trust.rb` (KaTeX trust mode so `\href` works inside math), `kroki-disk-cache.rb`.
+- `_plugins/` — custom Ruby plugins: `numbering.rb` (auto-numbering of theorems/equations, plus hyperlinks from every `\ref`/`\eqref` to its label), `series.rb` (series navigation links), `jektex-cache-fix.rb` (stops jektex's config mutation from clearing Jekyll's disk cache every build), `kroki-compact-svg.rb` (stops jekyll-kroki from pretty-printing SVGs, which breaks mermaid labels), `kroki-disk-cache.rb` (persists rendered diagrams across builds). KaTeX trust mode (needed for `\href` inside math) is now the `katex_options.trust` setting in `_config.yml`.
 - `_data/series.yml` — series metadata keyed by the `series` front matter value; a series post must have an entry here.
 - `_layouts/post.html`, `_includes/` — templates. Theme is minima.
 - `_site/` and `.jekyll-cache/` are generated — never edit.
-- Math via jektex (MathJax), diagrams via jekyll-kroki.
+- Math via jektex (KaTeX), diagrams via jekyll-kroki.
 
 ## Conventions
 

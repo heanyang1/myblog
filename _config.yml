@@ -65,3 +65,5 @@ plugins:
 
 jektex:
   ignore: ["*.xml"]
+  katex_options:
+    trust: true

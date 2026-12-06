@@ -42,7 +42,8 @@ require "strscan"
 # * inside math (`\(...\)` / `\[...\]`): the reference becomes a KaTeX
 #   `\href{#key}{...}` and the display equation carrying a managed `\tag`
 #   gets the same `<a id="key"></a>` anchor in front of it. KaTeX only
-#   honours `\href` in trust mode, which _plugins/jektex-trust.rb turns on.
+#   honours `\href` in trust mode, which `katex_options.trust` in
+#   _config.yml turns on.
 # * inside code (fences, `{% highlight %}` blocks, inline code spans): the
 #   reference is still replaced by its plain text --- a link there would
 #   surface as literal markup.
