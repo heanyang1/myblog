@@ -13,11 +13,16 @@ Personal blog built with Jekyll 4.4 (minima theme, Ruby/Bundler), deployed to Gi
 ## Architecture
 
 - `_posts/` — content. Files named `YYYY-MM-DD-slug.md` with front matter (`layout: post`, `title`, optional `series`).
-- `_plugins/` — custom Ruby plugins: `numbering.rb` (auto-numbering of theorems/equations, plus hyperlinks from every `\ref`/`\eqref` to its label), `series.rb` (series navigation links), `jektex-cache-fix.rb` (stops jektex's config mutation from clearing Jekyll's disk cache every build), `kroki-compact-svg.rb` (stops jekyll-kroki from pretty-printing SVGs, which breaks mermaid labels), `kroki-disk-cache.rb` (persists rendered diagrams across builds). KaTeX trust mode (needed for `\href` inside math) is now the `katex_options.trust` setting in `_config.yml`.
+- `_plugins/` — custom Ruby plugins: `numbering.rb` (auto-numbering of theorems/equations, plus hyperlinks from every `\ref`/`\eqref` to its label), `series.rb` (series navigation links), `jektex-cache-fix.rb` (stops jektex's config mutation from clearing Jekyll's disk cache every build), `kroki-compact-svg.rb` (stops jekyll-kroki from pretty-printing SVGs, which breaks mermaid labels), `kroki-disk-cache.rb` (persists rendered diagrams across builds), `diagram-theme.rb` (recolours Kroki SVGs so diagrams follow the light/dark theme; runs after kroki with `:low` hook priority). KaTeX trust mode (needed for `\href` inside math) is now the `katex_options.trust` setting in `_config.yml`.
 - `_data/series.yml` — series metadata keyed by the `series` front matter value; a series post must have an entry here.
-- `_layouts/post.html`, `_includes/` — templates. Theme is minima.
+- `_layouts/post.html`, `_includes/` — templates. Theme is minima, restyled with the Gruvbox palette in `_sass/_gruvbox.scss`; `_includes/header.html` and `_includes/theme_toggle.html` render the light/dark switch, and `assets/theme.js` handles persistence (localStorage + `prefers-color-scheme`).
 - `_site/` and `.jekyll-cache/` are generated — never edit.
 - Math via jektex (KaTeX), diagrams via jekyll-kroki.
+
+## Theming
+
+- Colours live in `_sass/_gruvbox.scss` as CSS custom properties on `:root` (light) and `[data-theme="dark"]` (dark); the light values are also fed into minima's Sass variables in `assets/main.scss`. `data-theme` is set on `<html>` by `assets/theme.js`.
+- Diagrams must not hardcode colours: black paint is rewritten to `currentColor` and Mermaid's palette to `var(--diagram-*)`. Styles for diagrams use the `--diagram-*` properties. The recolouring happens on every build, so the Kroki disk cache does not need to be cleared after theme changes.
 
 ## Conventions
 

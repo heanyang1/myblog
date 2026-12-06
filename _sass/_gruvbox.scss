@@ -1,0 +1,458 @@
+// Gruvbox light/dark theme for the minima layout.
+//
+// All colours are exposed as CSS custom properties on :root so the header
+// toggle (assets/theme.js) can switch themes at runtime without a rebuild.
+// The light palette is also fed into minima's Sass variables in
+// assets/main.scss, so the "no JavaScript" case looks right by default.
+
+:root {
+  color-scheme: light;
+
+  // Gruvbox light palette
+  --gb-bg0:  #fbf1c7;
+  --gb-bg1:  #ebdbb2;
+  --gb-bg2:  #d5c4a1;
+  --gb-bg3:  #bdae93;
+  --gb-bg4:  #a89984;
+  --gb-fg0:  #282828;
+  --gb-fg1:  #3c3836;
+  --gb-fg2:  #504945;
+  --gb-gray: #928374;
+
+  --gb-red:    #9d0006;
+  --gb-green:  #79740e;
+  --gb-yellow: #b57614;
+  --gb-blue:   #076678;
+  --gb-purple: #8f3f71;
+  --gb-aqua:   #427b58;
+  --gb-orange: #af3a03;
+
+  // Semantic aliases
+  --bg:            var(--gb-bg0);
+  --bg-alt:        #f2e5bc;
+  --bg-highlight:  var(--gb-bg1);
+  --border:        var(--gb-bg2);
+  --border-strong: var(--gb-bg3);
+  --fg:            var(--gb-fg1);
+  --fg-strong:     var(--gb-fg0);
+  --fg-muted:      var(--gb-gray);
+  --brand:         var(--gb-blue);
+  --brand-visited: var(--gb-purple);
+  --brand-hover:   var(--gb-orange);
+  --code-bg:       var(--gb-bg1);
+  --code-fg:       var(--gb-fg1);
+  --code-border:   var(--gb-bg2);
+  --table-stripe:  #f2e5bc;
+  --table-head:    var(--gb-bg1);
+
+  // Syntax highlighting (rouge tokens)
+  --syn-comment: var(--gb-gray);
+  --syn-red:     var(--gb-red);
+  --syn-green:   var(--gb-green);
+  --syn-yellow:  var(--gb-yellow);
+  --syn-blue:    var(--gb-blue);
+  --syn-purple:  var(--gb-purple);
+  --syn-aqua:    var(--gb-aqua);
+  --syn-orange:  var(--gb-orange);
+
+  // Diagrams (inline SVGs rendered by Kroki: TikZ, Mermaid, ...)
+  --diagram-fg:             var(--gb-fg1);
+  --diagram-edge:           var(--gb-fg2);
+  --diagram-node-bg:        #f2e5bc;
+  --diagram-node-border:    var(--gb-blue);
+  --diagram-cluster-bg:     var(--gb-bg1);
+  --diagram-cluster-border: var(--gb-yellow);
+  --diagram-label-bg:       rgba(235, 219, 178, 0.8);
+  --diagram-error:          var(--gb-red);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  // Gruvbox dark palette
+  --gb-bg0:  #282828;
+  --gb-bg1:  #3c3836;
+  --gb-bg2:  #504945;
+  --gb-bg3:  #665c54;
+  --gb-bg4:  #7c6f64;
+  --gb-fg0:  #fbf1c7;
+  --gb-fg1:  #ebdbb2;
+  --gb-fg2:  #d5c4a1;
+  --gb-gray: #a89984;
+
+  --gb-red:    #fb4934;
+  --gb-green:  #b8bb26;
+  --gb-yellow: #fabd2f;
+  --gb-blue:   #83a598;
+  --gb-purple: #d3869b;
+  --gb-aqua:   #8ec07c;
+  --gb-orange: #fe8019;
+
+  --bg:            #282828;
+  --bg-alt:        #32302f;
+  --bg-highlight:  #3c3836;
+  --border:        #3c3836;
+  --border-strong: #504945;
+  --fg:            #ebdbb2;
+  --fg-strong:     #fbf1c7;
+  --fg-muted:      #a89984;
+  --brand:         #83a598;
+  --brand-visited: #d3869b;
+  --brand-hover:   #fabd2f;
+  --code-bg:       #32302f;
+  --code-fg:       #ebdbb2;
+  --code-border:   #3c3836;
+  --table-stripe:  #32302f;
+  --table-head:    #3c3836;
+
+  --syn-comment: #928374;
+  --syn-red:     #fb4934;
+  --syn-green:   #b8bb26;
+  --syn-yellow:  #fabd2f;
+  --syn-blue:    #83a598;
+  --syn-purple:  #d3869b;
+  --syn-aqua:    #8ec07c;
+  --syn-orange:  #fe8019;
+
+  --diagram-fg:             #ebdbb2;
+  --diagram-edge:           #d5c4a1;
+  --diagram-node-bg:        #3c3836;
+  --diagram-node-border:    #83a598;
+  --diagram-cluster-bg:     #32302f;
+  --diagram-cluster-border: #fabd2f;
+  --diagram-label-bg:       rgba(60, 56, 54, 0.85);
+  --diagram-error:          #fb4934;
+}
+
+// ---------------------------------------------------------------------------
+// Base elements
+// ---------------------------------------------------------------------------
+
+body {
+  color: var(--fg);
+  background-color: var(--bg);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a {
+  color: var(--brand);
+
+  &:visited {
+    color: var(--brand-visited);
+  }
+
+  &:hover {
+    color: var(--brand-hover);
+  }
+}
+
+blockquote {
+  color: var(--fg-muted);
+  border-left-color: var(--border);
+}
+
+hr {
+  border-color: var(--border);
+}
+
+pre,
+code {
+  color: var(--code-fg);
+  border-color: var(--code-border);
+  background-color: var(--code-bg);
+}
+
+// ---------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------
+
+table {
+  color: var(--fg);
+  border-color: var(--border);
+
+  tr:nth-child(even) {
+    background-color: var(--table-stripe);
+  }
+
+  th,
+  td {
+    border-color: var(--border);
+  }
+
+  th {
+    background-color: var(--table-head);
+    border-color: var(--border);
+    border-bottom-color: var(--border-strong);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Header / footer
+// ---------------------------------------------------------------------------
+
+.site-header {
+  border-top-color: var(--border-strong);
+  border-bottom-color: var(--border);
+}
+
+.site-title,
+.site-title:visited {
+  color: var(--fg-strong);
+}
+
+.site-nav .page-link {
+  color: var(--fg);
+}
+
+.site-footer {
+  border-top-color: var(--border);
+}
+
+.footer-col-wrapper {
+  color: var(--fg-muted);
+}
+
+.svg-icon {
+  fill: var(--fg-muted);
+}
+
+.post-meta {
+  color: var(--fg-muted);
+}
+
+@include media-query($on-palm) {
+  .site-nav {
+    background-color: var(--bg-alt);
+    border-color: var(--border);
+
+    .menu-icon > svg {
+      fill: var(--fg-strong);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Light/dark toggle
+// ---------------------------------------------------------------------------
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--fg-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--brand);
+    border-color: var(--brand);
+    background-color: var(--bg-alt);
+    outline: none;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+}
+
+.theme-toggle-header {
+  float: right;
+  margin: 10px 0 0 20px;
+}
+
+// The copy inside the collapsed navigation menu; only shown on narrow screens.
+.theme-toggle-menu {
+  display: none;
+}
+
+// The icons show what a click switches *to*: a moon in the light theme,
+// a sun in the dark theme.
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] {
+  .theme-icon-sun {
+    display: block;
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+}
+
+@include media-query($on-palm) {
+  .theme-toggle-header {
+    display: none;
+  }
+
+  .theme-toggle-menu {
+    display: inline-flex;
+    margin: 4px 10px 6px;
+    vertical-align: middle;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Diagrams
+// ---------------------------------------------------------------------------
+
+// The class is added by _plugins/diagram-theme.rb.  The SVG inherits its
+// stroke/fill from `color` (black paint was rewritten to `currentColor`).
+.diagram {
+  color: var(--diagram-fg);
+  max-width: 100%;
+  height: auto;
+}
+
+// Drop the code-block chrome around a diagram, but keep it scrollable.
+pre.diagram-block {
+  padding: 0;
+  text-align: center;
+  background-color: transparent;
+  border: 0;
+
+  code {
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Syntax highlighting (rouge)
+// ---------------------------------------------------------------------------
+
+.highlight,
+.highlighter-rouge .highlight {
+  color: var(--code-fg);
+  background: var(--code-bg);
+}
+
+.highlight {
+  .c,
+  .cd,
+  .cm,
+  .c1,
+  .cs,
+  .cp {
+    font-style: italic;
+    color: var(--syn-comment);
+  }
+
+  .cp {
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  .k,
+  .kc,
+  .kd,
+  .kn,
+  .kp,
+  .kr,
+  .ow {
+    font-weight: bold;
+    color: var(--syn-red);
+  }
+
+  .kt {
+    font-weight: bold;
+    color: var(--syn-yellow);
+  }
+
+  .o {
+    font-weight: bold;
+    color: var(--syn-orange);
+  }
+
+  .m,
+  .mf,
+  .mh,
+  .mi,
+  .mo,
+  .il {
+    color: var(--syn-purple);
+  }
+
+  .s,
+  .sa,
+  .sb,
+  .sc,
+  .dl,
+  .sd,
+  .s2,
+  .se,
+  .sh,
+  .si,
+  .sx,
+  .sr,
+  .s1,
+  .ss {
+    color: var(--syn-green);
+  }
+
+  .na,
+  .nv,
+  .vc,
+  .vg,
+  .vi,
+  .no,
+  .nt {
+    color: var(--syn-blue);
+  }
+
+  .nb,
+  .bp {
+    color: var(--syn-aqua);
+  }
+
+  .nc,
+  .ne,
+  .nf {
+    font-weight: bold;
+    color: var(--syn-green);
+  }
+
+  .nn {
+    color: var(--syn-yellow);
+  }
+
+  .gh,
+  .gu {
+    color: var(--syn-blue);
+  }
+
+  .gp {
+    color: var(--syn-comment);
+  }
+
+  .gs {
+    font-weight: bold;
+  }
+
+  .ge {
+    font-style: italic;
+  }
+
+  .err,
+  .gd {
+    color: var(--syn-red);
+    background-color: rgba(157, 0, 6, 0.12);
+  }
+
+  .gi {
+    color: var(--syn-green);
+    background-color: rgba(121, 116, 14, 0.12);
+  }
+}

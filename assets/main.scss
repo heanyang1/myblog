@@ -1,7 +1,18 @@
 ---
 ---
 
+// Feed Gruvbox light into minima's Sass variables.  Anything that is
+// theme-dependent in _sass/_gruvbox.scss overrides these with CSS custom
+// properties, so the dark theme can be switched at runtime.
+$text-color:       #3c3836;
+$background-color: #fbf1c7;
+$brand-color:      #076678;
+$grey-color:       #928374;
+$grey-color-light: #d5c4a1;
+$grey-color-dark:  #504945;
+
 @import "minima";
+@import "gruvbox";
 
 // Mermaid (via jekyll-kroki) renders node labels as HTML inside a
 // <foreignObject> whose size was measured with the fonts available on the

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Light/dark toggle.  Rendered twice: once floating in the header (shown on
+  wide screens) and once inside the collapsed navigation menu (shown on
+  narrow screens), because the mobile menu overlaps the header button.
+  assets/theme.js wires up every element with a data-theme-toggle attribute.
+{%- endcomment -%}
+<button type="button" class="theme-toggle {{ include.class }}" data-theme-toggle
+        aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13a1 1 0 0 0 1-1V1a1 1 0 0 0-2 0v2a1 1 0 0 0 1 1zm0 18a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1zM4.22 6.34a1 1 0 0 0 1.42-1.42L4.22 3.5a1 1 0 0 0-1.42 1.42l1.42 1.42zm15.56 11.32a1 1 0 0 0-1.42 1.42l1.42 1.42a1 1 0 0 0 1.42-1.42l-1.42-1.42zM5 12a1 1 0 0 0-1-1H2a1 1 0 0 0 0 2h2a1 1 0 0 0 1-1zm17 0a1 1 0 0 0-1-1h-2a1 1 0 0 0 0 2h2a1 1 0 0 0 1-1zM5.64 19.78l-1.42 1.42a1 1 0 0 0 1.42 1.42l1.42-1.42a1 1 0 0 0-1.42-1.42zM18.36 4.22l-1.42 1.42a1 1 0 0 0 1.42 1.42l1.42-1.42a1 1 0 0 0-1.42-1.42z"/>
+  </svg>
+  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M21.64 13.35A9 9 0 0 1 10.65 2.36 9 9 0 1 0 21.64 13.35z"/>
+  </svg>
+</button>
