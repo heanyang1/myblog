@@ -103,19 +103,47 @@ is a well-defined linear map.
 
 Combining \ref{prop:affine-frame} and \ref{prop:affine-map}, we can describe an affine map \(f\) using the matrix of \(\overrightarrow{f}\) and the point \(f(o)\).
 
-**Example.**\label{ex:isometric} An [isometric projection](https://en.wikipedia.org/wiki/Isometric_projection) \(\mathbb{R}^3\to\mathbb{R}^2\) is given by the following matrix
-\[\frac{1}{\sqrt{6}}\begin{bmatrix}
-\sqrt{3} & 0 & -\sqrt{3} \\
--1 & 2 & -1 \\
-\end{bmatrix}.\]
-
-Given a point \((0,0,0)\in\mathbb{R}^3\), we can define an affine map \(f\) that maps everything to the subspace with frame \(((0,0,1),(1,0,0),(0,1,0))\) using the matrix
+**Example.**\label{ex:isometric} Given a point \((0,0,0)\in\mathbb{R}^3\), we can define an affine map \(f\) that maps everything to the subspace with frame \(((0,0,1),(1,0,0),(0,1,0))\) using the matrix
 \[\frac{1}{\sqrt{6}}\begin{bmatrix}
 \sqrt{3} & 0 & -\sqrt{3} \\
 -1 & 2 & -1 \\
 0 & 0 & 0 \\
 \end{bmatrix}\]
 and \(f((0,0,0))=(0,0,1)\).
+
+The following is the image of unit cube and three vectors \(e_1=(1.7,0,0),e_2=(0,1.7,0),e_3=(0,0,1.7)\) under \(f\), assuming that the screen is the plane \(z=1\) [^generated]. Note that the length of the edges of the cube are the same because \(f\) is an [isometric projection](https://en.wikipedia.org/wiki/Isometric_projection):
+```tikz
+\documentclass[tikz]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=1.9, font=\Large, line join=round, >={Stealth[length=2mm]}]
+    % images of the unit vectors: (sqrt(3)/sqrt(6), -1/sqrt(6)) etc.
+    \pgfmathsetmacro{\a}{sqrt(0.5)}
+    \pgfmathsetmacro{\b}{sqrt(1/6)}
+    \pgfmathsetmacro{\c}{sqrt(2/3)}
+    % the vertices of the cube; (0,0,0) and (1,1,1) both project to (0,0)
+    \coordinate (O) at (0,0);
+    \coordinate (X) at (\a,-\b);
+    \coordinate (Y) at (0,\c);
+    \coordinate (Z) at (-\a,-\b);
+    \coordinate (XY) at (\a,{\c-\b});
+    \coordinate (XZ) at (0,{-\c});
+    \coordinate (YZ) at (-\a,{\c-\b});
+    % the outline and the visible edges at the near corner
+    \draw (X) -- (XZ) -- (Z) -- (YZ) -- (Y) -- (XY) -- cycle;
+    \draw (O) -- (XY);
+    \draw (O) -- (XZ);
+    \draw (O) -- (YZ);
+    % the hidden edges, which are the images of the axes
+    \draw[->,dashed] (O) -- (1.7*\a,-1.7*\b) node[below right] {$f(e_1)$};
+    \draw[->,dashed] (O) -- (0,1.7*\c) node[right] {$f(e_2)$};
+    \draw[->,dashed] (O) -- (-1.7*\a,-1.7*\b) node[below left] {$f(e_3)$};
+\end{tikzpicture}
+\end{document}
+```
+
+[^generated]: The tikz code is partially written by AI and is the only AI-generated thing in this post.
 
 ## Projective Spaces
 
@@ -166,7 +194,7 @@ Because [^limits]
 
 [^limits]: Let's assume that we can calculate limits on \(V\). It should be fine since we only care about \(\mathbb{R}^{n+1}\).
 
-Therefore there is a point \(v_0\) in the painting that represents a point at infinity, and every line that is parallel to \(X\) will intersect with \(X\) at this point.
+Therefore there is a point \(v_0\) in the painting that represents a point at infinity, and every line that is parallel to \(X\) will intersects with \(X\) at this point.
 
 Equation \ref{eq:realistic-painting} is good enough for painters as it tells us which point on the world can be painted and where the point will be on the painting, but mathematicians won't be satisfied because we still don't have a clear definition of realistic paintings. This leads us to the definition of [projective spaces](https://en.wikipedia.org/wiki/Projective_space):
 
@@ -190,7 +218,7 @@ It's easy to verify that this function is a bijection.
 
 Projective geometry is a deep topic, but we have to stop here because I don't know much about it besides basic concepts. I'm writing this post so these ideas won't stuck in my head, not because I'm an expert on geometry, computer graphics or fine art. I won't recommend any further reading for the same reasons.
 
-The definitions of this post are from Wikipedia pages. The idea of using the same set of vectors to represent the basis of \(A\) and the affine frame of \(B\) is from *Introduction to Algebra, Part II: Linear Algebra* by A.I.Kostrikin. I have only read the Chinese version published by the Higher Education Press (Beijing), ISBN: 978-7-04-021491-8.
+The definitions of this post are from Wikipedia pages. The idea of using the same set of vectors to represent the basis of \(A\) and the affine frame of \(B\) is from *Introduction to Algebra, Part II: Linear Algebra* by A.I.Kostrikin. I have only read the Chinese version (代数学引论 第2卷，线性代数) published by the Higher Education Press (Beijing), ISBN: 978-7-04-021491-8.
 
 I'll stop learning and writing math for a while to do some programming projects by hand to keep my coding skills from degrading as AI agents are writing 99% of my code at work. Here are the skeleton code of the projects:
 - [Stanford CS 144 labs in Rust](https://github.com/heanyang1/cs144-rs)
