@@ -49,7 +49,7 @@ Keys are global across the blog, so references can point at other posts (the pro
 2. On Arch Linux, you may need to add `~/.local/share/gem/ruby/[version]/bin` to `$PATH` to run `bundle`.
 3. `bundle install && bundle exec jekyll serve`
 
-In Emacs, `M-x host-blog` runs `jekyll serve` in a `*blog-server*` buffer and opens the site in your browser once ready.
+In Emacs, `M-x blog-host` runs `jekyll serve` in a `*blog-server*` buffer and opens the site in your browser once ready.  While editing a post, `M-x blog-insert-post-link` prompts for another post (showing its date, and its series and part number when it belongs to one) and inserts a Markdown link to it at point (an active region becomes the link text; a prefix argument prompts for custom link text).
 
 ## AI Usage
 
